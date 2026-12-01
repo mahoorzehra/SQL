@@ -59,3 +59,16 @@ select * from employee
 insert into employee(id, name, email, age, address)
 values(7,'wasiq')
 select * from employee
+
+--If you want to create a column that stores unique values and not null values (a column other than primary key)
+alter table employee
+add ph_number varchar(10)  not null unique
+select * from employee
+
+insert into employee(id, name, email, age, ph_number)
+values(2, 'sania', 'sania@gmail.com', 23, 9999888777)
+select * from employee
+
+insert into employee(id, name, email, age, ph_number)
+values(7, 'Zain', 'z@gmail.com', 25, 9876543210)
+select * from employee
