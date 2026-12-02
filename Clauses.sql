@@ -108,3 +108,37 @@ where name like 'a%'
 --Filter out names ending with a
 select * from employee
 where name like '%a'
+
+--Group by
+select address, count (*) from employee
+group by address
+
+--aggregate functions used with groupby:
+--maximum:
+select max (salary) from employee
+--minimum:
+select min (salary) from employee
+--minimum with named column:
+select min (salary) as minimum_salary from employee   
+--average:
+select avg (salary) from employee
+
+--To show average salary associated with every address:
+select address, avg (salary) from employee
+group by address
+
+--To verify we can check avg:
+select * from employee
+where address = 'SXR'
+
+--To group employees on the basis of age:
+select age, count(*) from employee
+group by age
+
+-- total salary per age group:
+select age, sum(salary) from employee
+group by age
+
+--total expenditure per state:
+select address, sum(salary) as salary from employee
+group by address 
