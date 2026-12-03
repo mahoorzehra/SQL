@@ -142,3 +142,29 @@ group by age
 --total expenditure per state:
 select address, sum(salary) as salary from employee
 group by address 
+
+--having clause:
+--areas having more than one person:
+select address, count(*) from employee
+group by address
+having count (*) > 1
+
+--address earning > avg
+select address, avg(salary) from employee
+group by address
+having avg(salary) >35000
+
+--sum of salaries of each dept whose salaries sum > 35000
+select address, sum(salary) from employee
+group by address
+having sum(salary)>100000
+
+--each area has how many people
+select address, count (*) as no_employee from employee
+group by address
+order by no_employee desc
+
+--avg age per area >27
+select address, avg(age) from employee
+group by address
+having avg(age) >27
