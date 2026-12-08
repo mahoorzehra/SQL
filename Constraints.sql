@@ -72,3 +72,82 @@ select * from employee
 insert into employee(id, name, email, age, ph_number)
 values(7, 'Zain', 'z@gmail.com', 25, 9876543210)
 select * from employee
+
+--foreign key:
+drop table department
+drop table employee
+
+--Now we will create independent table department and dependent table employee
+create table department
+(
+deptid int primary key,
+deptname varchar(20),
+deptlocation varchar(20)
+)
+
+create table employee
+(
+empid int primary key,
+name varchar(30),
+salary int,
+age int,
+deptId int,
+foreign key(deptId) references department(deptid)
+)
+
+insert into department(deptid, deptname, deptlocation)
+values(101, 'HR', 'SXR'),
+	  (102, 'SALES', 'BLR'),
+	  (103, 'IT', 'DEL')
+
+insert into employee(empid, name, salary, age, deptId)
+values
+(1, 'Ayaan Khan', 35000, 24, 101),
+(2, 'Zoya Ahmed', 45000, 27, 102),
+(3, 'Faizan Mir', 55000, 29, 103),
+(4, 'Hiba Rashid', 30000, 22, 101),
+(5, 'Arman Malik', 60000, 32, 103),
+(6, 'Sana Bhat', 40000, 26, 102),
+(7, 'Danish Ahmad', 50000, 30, 103),
+(8, 'Inaya Shah', 32000, 23, 101),
+(9, 'Rehan Dar', 65000, 35, 103),
+(10, 'Maira Hussain', 38000, 25, 102),
+(11, 'Adil Wani', 42000, 28, 101),
+(12, 'Mehak Noor', 48000, 27, 102),
+(13, 'Sameer Khan', 70000, 38, 103),
+(14, 'Areeba Qazi', 36000, 24, 101),
+(15, 'Ibrahim Lone', 52000, 31, 102),
+(16, 'Rahul Sharma', 45000, 29, 103),
+(17, 'Priya Verma', 33000, 23, 101),
+(18, 'Rohan Mehta', 58000, 34, 102),
+(19, 'Ananya Gupta', 41000, 26, 103),
+(20, 'Amit Kumar', 39000, 25, 101),
+(21, 'Sahil Bhat', 62000, 33, 103),
+(22, 'Nida Farooq', 47000, 28, 102),
+(23, 'Umar Nazir', 35000, 24, 101),
+(24, 'Aqib Mir', 75000, 40, 103),
+(25, 'Kashif Ahmad', 44000, 27, 102),
+(26, 'Riya Kapoor', 56000, 30, 103),
+(27, 'Maryam Yousuf', 31000, 22, 101),
+(28, 'Tariq Hussain', 68000, 36, 102),
+(29, 'Aditi Singh', 49000, 28, 103),
+(30, 'Bilal Sheikh', 53000, 32, 101);
+
+select * from employee
+select * from department
+
+--Subqueries: A subquery in SQL is a query nested inside another SQL query, enclosed in parentheses.
+-- To get 2nd highest salary:
+select max(salary) from employee
+where salary < (select max(salary) from employee)
+
+-- To get less than avg salaries
+select name, salary from employee
+where salary < (select max(salary) from employee)
+
+-- To get a list of people having same dept id as Ayaan Khan
+select * from employee
+where deptId =(
+select deptId from employee
+where name ='Ayaan Khan'
+)
