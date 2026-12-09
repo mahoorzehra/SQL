@@ -151,3 +151,24 @@ where deptId =(
 select deptId from employee
 where name ='Ayaan Khan'
 )
+
+--3rd largest salary
+select max(salary) as thirdlargestsalary from employee
+where salary < (
+ select max(salary) from employee
+ where salary < (select max(salary) from employee)
+ )
+
+--find the employees whose salary is same as Ayaan Khan 
+select * from employee
+where salary = (
+select salary from employee 
+where name = 'Ayaan Khan'
+)
+
+--highest salary in each department
+select * from employee e
+where salary = (
+select max(salary) from employee
+where deptid = e.deptid
+)
