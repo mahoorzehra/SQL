@@ -178,3 +178,14 @@ where
 	(select min(salary) from employee
 	 where deptid = e.deptid) 
 	> (select avg(salary) from employee)
+
+--Q16:Find employees whose salary is lower than the average salary of their department, but whose age is greater than the maximum age of the employees in the HR department.
+select * from employee e
+where salary < (select avg(salary) from employee)
+and age > (
+	select max(age) from employee
+	where deptid = (
+		select deptid from department
+		where deptname = 'HR'
+		)
+	)
