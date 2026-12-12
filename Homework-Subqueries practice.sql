@@ -181,7 +181,10 @@ where
 
 --Q16:Find employees whose salary is lower than the average salary of their department, but whose age is greater than the maximum age of the employees in the HR department.
 select * from employee e
-where salary < (select avg(salary) from employee)
+where salary < 
+	(select avg(salary) from employee
+	 where deptid = e.deptid
+	)
 and age > (
 	select max(age) from employee
 	where deptid = (
@@ -189,3 +192,93 @@ and age > (
 		where deptname = 'HR'
 		)
 	)
+
+-- V V V IMP Concept:
+--q17: To get a list of employees whose dept is 101, salary >30K  and age is > avg
+
+/*select * from employee
+where age > (
+    select avg(age) from employee
+    where salary > 30000
+    and deptid = 101
+)
+
+This code will print a table which contains both: 
+a) people earning < 30k 
+b) people belonging to other depts 
+Reason: we put a constraint on whose age we are taking into consideration to find avg 
+NOT who gets printed. So, we found avg of people whose salary>30k and dept was 101 
+We kept no condition other than > avg for what got printed.
+*/
+
+-- the correct code is:
+select * from employee e
+where age > (
+    select avg(age) from employee
+    where salary > 30000 and e.deptid = 101
+)
+--The inner query calculates an average using employees who satisfy BOTH conditions.
+
+--or:
+select * from employee 
+where age > (select avg(age) from employee)
+and deptid = 101
+and salary > 30000
+
+
+--Questions on e.:
+--q1: List the employees who earn more than the average salary of their own department.
+select * from employee e
+where salary >(
+	select avg(salary) from employee
+	where deptid = e.deptid								-- here, e.deptid means the deptid of person sitting in the outer query
+	)
+
+--q2.List the employees who are the oldest in their own department.
+select * from employee e
+where age =(
+	select max(age) from employee
+	where deptid = e.deptid
+	)
+
+--q3.List the employees whose department has more than 9 employees. 
+select * from employee e
+where (
+    select count(*) from employee
+    where deptid = e.deptid
+) > 9
+
+--q4:List the employees who earn less than the average salary of their own department but are older than the average age of their own department.
+select * from employee e
+where salary <(
+	select avg(salary) from employee
+	where deptid = e.deptid)
+and age >(
+	select avg(age) from employee
+	where deptid = e.deptid)
+
+--q5:List the employees who earn more than the average salary of the employees younger than them
+select * from employee e
+where salary>(
+	select avg(salary) from employee
+	where age < e.age)
+
+--q6:List the employees who are older than the average age of the employees who earn less than them.
+select * from employee e
+where age > (
+	select avg(age) from employee
+	where salary < e.salary)
+
+--q7:List the employees for whom exactly 3 employees in the whole table earn more than them.
+select * from employee e
+where (
+	select count(*) from employee
+	where salary > e.salary) 
+	= 3
+
+--q8: List the employees who earn more than the average salary of all employees from other departments who are older than them.
+select * from employee e
+where salary >(
+	select avg(salary) from employee
+	where deptid != e.deptid
+	and age > e.age)
