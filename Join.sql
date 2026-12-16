@@ -34,3 +34,31 @@ on e.deptId = d.deptid
 --To print both sides irrespective of whether condition is satisfied or not 
 select e.name, d.deptname from employee e full outer join department d
 on e.deptId = d.deptid
+
+--Question practice
+--Q1: Display employee names, salaries and dept names of employees earning more than company's avg salary
+select e.name, e.salary, d.deptname from employee e join department d
+on e.deptid = d.deptid
+where e.salary > (select AVG(salary) from employee)
+
+--Q2: Find employee whose salary is greater than avg salary of thier own department
+select e.name, e.salary, d.deptname from employee e join department d
+on e.deptid = d.deptid
+where salary >(
+	select avg(e2.salary) from employee e2
+	where e.deptid = e2.deptid)
+
+--Q3: Display employees working in the dept with highest avg salary
+select e.name, e.salary, d.deptname from employee e join department d
+on e.deptid = d.deptid
+where e.deptid = (
+	select top 1 deptid from employee
+	group by deptid
+	order by avg(salary) desc)
+
+--Q4: Find employees working in the same dept as Zoya Ahmed
+select e.name, d.deptname from employee e join department d
+on e.deptid = d.deptid
+where e.deptid = (
+	select deptid from employee 
+	where name = 'Zoya Ahmed')
