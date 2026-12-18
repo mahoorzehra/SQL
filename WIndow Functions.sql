@@ -26,3 +26,18 @@ select  name, salary, deptid,
 avg(salary) over (order by salary desc) as avg_salary,
 sum(salary) over (order by salary desc) as sum_salary
 from employee 
+
+--Q: We want to know the difference between avg salary of department and employee salary
+select name, salary, deptid, avg(salary) over(partition by deptid) as avg_salary,
+salary - avg(salary) over(partition by deptid) as difference
+from employee
+
+--Q: We need a new column with previous employee's salary to compare with current employee's salary
+select empid, name, deptid, salary, lag(salary,1)
+over(partition by deptid order by salary desc) as previous_salary 
+from employee
+
+--Q: Now we want to compare with subsequent salary
+select empid, name, deptid, salary, lead(salary,1)
+over(partition by deptid order by salary desc) as next_salary 
+from employee
