@@ -1,4 +1,6 @@
---Stored Procedures:
+/*Stored Procedures: A stored procedure is a prepared group of SQL statements saved directly inside a database so you can 
+reuse it repeatedly. Instead of sending long, repetitive queries from your application every time, you call the procedure
+by name and pass any required parameters */
 
 --To view
 create procedure getalldetails
@@ -8,6 +10,7 @@ begin
 end
 
 getalldetails
+
 
 --To find employee via id
 create procedure getempbyid
@@ -21,6 +24,7 @@ end
 getempbyid @id = 10
 getempbyid 10
 
+
 --To find employee via name
 create procedure getemployeebyname
 @name varchar(30)
@@ -31,6 +35,7 @@ begin
 end
 
 getemployeebyname 'Hiba Rashid'
+
 
 --To find employee via both name and id
 alter procedure getemployeebyname
@@ -44,6 +49,7 @@ begin
 end
  
 getemployeebyname 8, 'Inaya Shah'
+
 
 --To insert new records into table 
 create procedure insertdata
@@ -62,3 +68,9 @@ insertdata 35, 'Areej', 65000, 41, 102
 
 --Proof of update:
 getalldetails
+
+
+--System stored procedures:
+sp_help 'employee'			-- Displays structural details (columns, data types, keys) about a database object.
+sp_tables					-- Returns a list of database objects (tables and views) that you can query in the current environment
+sp_rename 'employee', 'Employee2'	-- Renames a user-created object such as a table, column, or index.
