@@ -75,7 +75,21 @@ sp_help 'employee'			-- Displays structural details (columns, data types, keys) 
 sp_tables					-- Returns a list of database objects (tables and views) that you can query in the current environment
 sp_rename 'employee', 'Employee2'	-- Renames a user-created object such as a table, column, or index.
 
+	--Database system stored procedures
+sp_helpdb					--displays info about database
+sp_databases				--displays list of available database
+sp_helpfile					--displays file operation of database
+sp_renamedb 'ILSSQL', 'ILSDB'	--renames database
 
+	--Table system stored procedures
+sp_help							--displays all info about database object 
+sp_tables						--list of tables and views
+sp_columns 'employee'			--column names and related info
+sp_helpindex 'employee'			--displays index of a table
+sp_helpconstraint 'employee'	--displays constraints of a table
+sp_depends 'employee'			--gives dependent objects like sps, views
+sp_pkeys 'employee'				--shows primary key
+sp_fkeys 'employee'				--shows foreign key
 
 --Triggers: In SQL Server, a trigger is a special type of stored procedure that automatically runs (fires) when a specific event occurs in the database or on the server.
 select * from employee
