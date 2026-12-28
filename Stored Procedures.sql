@@ -74,3 +74,48 @@ getalldetails
 sp_help 'employee'			-- Displays structural details (columns, data types, keys) about a database object.
 sp_tables					-- Returns a list of database objects (tables and views) that you can query in the current environment
 sp_rename 'employee', 'Employee2'	-- Renames a user-created object such as a table, column, or index.
+
+
+
+--Triggers: In SQL Server, a trigger is a special type of stored procedure that automatically runs (fires) when a specific event occurs in the database or on the server.
+select * from employee
+
+--To create message for create
+create trigger inrt_trig
+on employee
+after insert 
+as begin
+print ('Your data is inserted successfully') 
+end
+--Check:
+insert into employee(empid, name, salary, age, deptid)
+values(36, 'Hania', 67000, 30, 101)
+
+--To create a message for delete
+create trigger del_trig
+on employee
+after delete 
+as begin
+print ('Your selected data is deleted successfully') 
+end
+--Check:
+delete from employee
+where empid = 36
+
+--To change message of insert
+alter trigger inrt_trig
+on employee
+after insert
+as begin
+print('You inserted this data successfully')
+end
+
+--To rename
+sp_rename 'inrt_trig', 'insert_trigger'
+
+update employee
+set name = 'Madeeha'
+where empid =36
+
+--To drop trigger 
+drop trigger insert_trigger
