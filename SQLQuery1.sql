@@ -78,3 +78,31 @@ update employee
 set name = 'Faisal'
 where id=3
 select * from employee
+
+--Transaction Control Language (TCL) is a subset of SQL commands used in SQL Server to manage database transactions and maintain data integrity. 
+--COMMIT TRANSACTION (or COMMIT). Permanently saves all changes made since the transaction started. Once committed, the changes cannot be undone.
+--ROLLBACK TRANSACTION (or ROLLBACK). Undoes all changes made within the current transaction and restores the database to its state before BEGIN TRANSACTION ran.
+
+create table account
+( accid int,
+  holdername varchar(30),
+  balance int
+)
+
+insert into account
+values(1, 'Ayesha', 20000),
+	  (2, 'Ahmad', 11000)
+
+begin transaction 
+begin try
+update account 
+	set balance = balance - 5000 where accid = 1
+update account
+	set balance = balance + 5000 where accid =2
+
+commit
+end try
+
+begin catch
+	rollback 
+end catch

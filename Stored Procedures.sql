@@ -93,9 +93,9 @@ sp_fkeys 'employee'				--shows foreign key
 
 	--Server related sp
 sp_helpserver					--when we login to ssms, this comes us
-sp_serversinfo					--all info of server
+sp_server_info					--all info of server
 sp_who							--all?
-sp_monitor						--computer info
+sp_monitor						--SQL Server performance statistics
 
 --A new concpet:
 create table student 
