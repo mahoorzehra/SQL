@@ -106,3 +106,9 @@ end try
 begin catch
 	rollback 
 end catch
+
+sp_helpindex employee
+create nonclustered index idx_name
+on employee(name)
+
+drop index idx_name on employee
